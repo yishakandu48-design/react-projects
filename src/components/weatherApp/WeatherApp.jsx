@@ -1,9 +1,12 @@
 import useFetch from "./useFetch";
 import { useState } from "react";
-
+import "./style.css";
+const defaultCity = "London";
 function WeatherApp() {
-  const [countryName, setCountryName] = useState("London");
-  const { data, err } = useFetch(countryName);
+  const [countryName, setCountryName] = useState("");
+  const [searchByCountryName, setSearchByCountryName] = useState(defaultCity);
+
+  const { data, err } = useFetch(searchByCountryName);
   if (!data) return <p>Loading...</p>;
   const date = new Date(data.current.time);
   const formattedDate = date.toLocaleDateString("en-US", {
@@ -41,15 +44,18 @@ function WeatherApp() {
     return weatherDescriptions[code] || "Unknown weather";
   }
   return (
-    <div className="wrapper">
+    <div className="wrapper ">
       <div>
-        <Input />
-        <SearchButton />
+        <Input countryName={countryName} setCountryName={setCountryName} />
+        <SearchButton
+          countryName={countryName}
+          setSearchByCountryName={setSearchByCountryName}
+        />
       </div>
       <Contents
         data={data}
         error={err}
-        name={countryName}
+        name={searchByCountryName}
         date={formattedDate}
         getWeatherDescription={getWeatherDescription}
       />
@@ -57,19 +63,32 @@ function WeatherApp() {
   );
 }
 
-function Input() {
-  return <input type="text" placeholder="Enter City Name" />;
+function Input({ countryName, setCountryName }) {
+  return (
+    <input
+      onChange={(e) => setCountryName(e.currentTarget.value)}
+      id="input"
+      type="text"
+      placeholder="Enter City Name"
+    />
+  );
 }
-function SearchButton() {
-  return <button className="btn">Search</button>;
+function SearchButton({ countryName, setSearchByCountryName }) {
+  return (
+    <button onClick={() => setSearchByCountryName(countryName)} className="btn">
+      Search
+    </button>
+  );
 }
 function Contents({ data, error, name, date, getWeatherDescription }) {
   return (
     <div>
-      <h3>{name}</h3>
-      <p>{date}</p>
-      <h1>{data.current.temperature_2m}</h1>
-      <p>{getWeatherDescription(data.current.weather_code)}</p>
+      <h3 className="countryName">{name}</h3>
+      <p className="date">{date}</p>
+      <h1 className="temperature">{data.current.temperature_2m}</h1>
+      <p className="description">
+        {getWeatherDescription(data.current.weather_code)}
+      </p>
       <div className="flex horiz">
         <div className="flex ver">
           <h3>{data.current.wind_speed_10m}</h3>
