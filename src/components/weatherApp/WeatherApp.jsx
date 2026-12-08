@@ -58,7 +58,7 @@ function WeatherApp() {
 }
 
 function Input() {
-  return <input type="text" placeholder="London" />;
+  return <input type="text" placeholder="Enter City Name" />;
 }
 function SearchButton() {
   return <button className="btn">Search</button>;
@@ -71,8 +71,14 @@ function Contents({ data, error, name, date, getWeatherDescription }) {
       <h1>{data.current.temperature_2m}</h1>
       <p>{getWeatherDescription(data.current.weather_code)}</p>
       <div className="flex horiz">
-        <div className="flex ver"></div>
-        <div className="flex ver"></div>
+        <div className="flex ver">
+          <h3>{data.current.wind_speed_10m}</h3>
+          <h3>Wind Speed</h3>
+        </div>
+        <div className="flex ver">
+          <h3>{data.current.relative_humidity_2m}</h3>
+          <h3>Humidity</h3>
+        </div>
       </div>
     </div>
   );
