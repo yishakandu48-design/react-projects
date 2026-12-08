@@ -1,12 +1,10 @@
 import useFetch from "./useFetch";
 import { useState } from "react";
 
-const url =
-  "https://geocoding-api.open-meteo.com/v1/search?name=Addis%20Ababa&count=5&language=en&format=json";
-
 function WeatherApp() {
-  const { data } = useFetch(url, countryName);
   const [countryName, setCountryName] = useState("London");
+  const data = useFetch(countryName);
+  console.log(data);
   return (
     <div className="wrapper">
       <div>
