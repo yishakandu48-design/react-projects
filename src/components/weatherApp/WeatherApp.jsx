@@ -3,7 +3,7 @@ import { useState } from "react";
 
 function WeatherApp() {
   const [countryName, setCountryName] = useState("London");
-  const data = useFetch(countryName);
+  const { data, err } = useFetch(countryName);
   console.log(data);
   return (
     <div className="wrapper">
@@ -11,7 +11,7 @@ function WeatherApp() {
         <Input />
         <SearchButton />
       </div>
-      <Contents />
+      <Contents data={data} error={err} name={countryName} />
     </div>
   );
 }
@@ -22,11 +22,11 @@ function Input() {
 function SearchButton() {
   return <button className="btn">Search</button>;
 }
-function Contents() {
+function Contents({ data, error, name }) {
   return;
   <div>
-    <h3></h3>
-    <p></p>
+    <h3>{name}</h3>
+    <p>{}</p>
     <h1></h1>
     <p></p>
     <div className="flex horiz">

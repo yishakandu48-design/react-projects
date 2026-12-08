@@ -44,7 +44,7 @@ function useFetch(Name) {
     },
     [location],
   );
-  return data;
+  return { data, err };
 }
 
 export default useFetch;
