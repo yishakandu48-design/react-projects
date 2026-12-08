@@ -1,0 +1,66 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  width: 100%;
+  height: 100vh;
+  text-align: center;
+  font-family: "Inter", sans-serif;
+  background: linear-gradient(135deg, #dceeff, #b8e7f5, #e8f4f8);
+}
+h1,
+h2,
+h3 {
+  font-family: "Outfit", sans-serif;
+}
+.flex {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.wrapper {
+  width: 600px;
+  border-radius: 12px;
+  margin: 100px auto 0;
+  background-color: #ffffff;
+  padding: 25px;
+}
+
+.ver {
+  flex-direction: column;
+}
+.horiz {
+  gap: 100px;
+}
+#input {
+  width: 350px;
+  padding: 5px 8px;
+  outline: none;
+  border-radius: 8px;
+  border: 1px solid black;
+}
+.btn {
+  width: 100px;
+  padding: 5px 8px;
+  margin-left: 25px;
+  border-radius: 8px;
+  background-color: #3b82f6;
+  border: 1px solid #3b82f6;
+  cursor: pointer;
+}
+.countryName {
+  margin: 20px 0;
+}
+.date {
+  margin-bottom: 20px;
+}
+.temperature {
+  margin-bottom: 20px;
+}
+.description {
+  margin-bottom: 20px;
+}
