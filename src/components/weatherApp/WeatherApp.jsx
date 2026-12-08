@@ -5,8 +5,11 @@ const defaultCity = "London";
 function WeatherApp() {
   const [countryName, setCountryName] = useState("");
   const [searchByCountryName, setSearchByCountryName] = useState(defaultCity);
-
-  const { data, err } = useFetch(searchByCountryName);
+  function handleSearch(e) {
+    if (countryName === null) return;
+    setSearchByCountryName(countryName);
+  }
+  let { data, err } = useFetch(searchByCountryName);
   if (!data) return <p>Loading...</p>;
   const date = new Date(data.current.time);
   const formattedDate = date.toLocaleDateString("en-US", {
@@ -47,10 +50,7 @@ function WeatherApp() {
     <div className="wrapper ">
       <div>
         <Input countryName={countryName} setCountryName={setCountryName} />
-        <SearchButton
-          countryName={countryName}
-          setSearchByCountryName={setSearchByCountryName}
-        />
+        <SearchButton countryName={countryName} handleSearch={handleSearch} />
       </div>
       <Contents
         data={data}
@@ -73,9 +73,9 @@ function Input({ countryName, setCountryName }) {
     />
   );
 }
-function SearchButton({ countryName, setSearchByCountryName }) {
+function SearchButton({ countryName, handleSearch }) {
   return (
-    <button onClick={() => setSearchByCountryName(countryName)} className="btn">
+    <button onClick={(e) => handleSearch(e)} className="btn">
       Search
     </button>
   );
