@@ -83,22 +83,28 @@ function SearchButton({ countryName, handleSearch }) {
 function Contents({ data, error, name, date, getWeatherDescription }) {
   return (
     <div>
-      <h3 className="countryName">{name}</h3>
-      <p className="date">{date}</p>
-      <h1 className="temperature">{data.current.temperature_2m}</h1>
-      <p className="description">
-        {getWeatherDescription(data.current.weather_code)}
-      </p>
-      <div className="flex horiz">
-        <div className="flex ver">
-          <h3>{data.current.wind_speed_10m}</h3>
-          <h3>Wind Speed</h3>
-        </div>
-        <div className="flex ver">
-          <h3>{data.current.relative_humidity_2m}</h3>
-          <h3>Humidity</h3>
-        </div>
-      </div>
+      {!error ? (
+        <>
+          <h3 className="countryName">{name}</h3>
+          <p className="date">{date}</p>
+          <h1 className="temperature">{data.current.temperature_2m}</h1>
+          <p className="description">
+            {getWeatherDescription(data.current.weather_code)}
+          </p>
+          <div className="flex horiz">
+            <div className="flex ver">
+              <h3>{data.current.wind_speed_10m}</h3>
+              <h3>Wind Speed</h3>
+            </div>
+            <div className="flex ver">
+              <h3>{data.current.relative_humidity_2m}</h3>
+              <h3>Humidity</h3>
+            </div>
+          </div>
+        </>
+      ) : (
+        <p>{error}</p>
+      )}
     </div>
   );
 }

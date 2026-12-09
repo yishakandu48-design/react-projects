@@ -4,20 +4,22 @@ function useFetch(Name) {
   const locationUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${Name}&count=5&language=en&format=json`;
   const [location, setLocation] = useState({ latitude: null, longitude: null });
   const [data, setData] = useState(null);
-  const [err, setErr] = useState([]);
+  const [err, setErr] = useState();
   useEffect(
     function () {
       async function fetchLocation() {
         try {
+          setErr(null);
           const res = await fetch(locationUrl);
-          if (!res) throw new Error("Failed to fetch weather data!");
+          if (!res.ok) throw new Error("Unknown");
           const data = await res.json();
-          console.log(data);
+          if (!data) throw new Error("Unknown");
           const { latitude, longitude } = data.results[0];
-          console.log(latitude, longitude);
+
           setLocation({ latitude, longitude });
         } catch (err) {
           console.log(err);
+          setErr(err.message);
         }
       }
       fetchLocation();
@@ -38,6 +40,7 @@ function useFetch(Name) {
           setData(data);
         } catch (err) {
           console.log(err);
+          setErr(err.message);
         }
       }
       fetchWeather();
