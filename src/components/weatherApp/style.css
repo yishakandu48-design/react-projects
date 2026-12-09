@@ -16,6 +16,7 @@ h1,
 h2,
 h3 {
   font-family: "Outfit", sans-serif;
+  line-height: 1.5;
 }
 .flex {
   display: flex;
@@ -28,6 +29,7 @@ h3 {
   margin: 100px auto 0;
   background-color: #ffffff;
   padding: 25px;
+  height: 350px;
 }
 
 .ver {
@@ -63,4 +65,6 @@ h3 {
 }
 .description {
   margin-bottom: 20px;
+}
+.loader {
 }

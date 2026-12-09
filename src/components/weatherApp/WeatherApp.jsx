@@ -5,19 +5,22 @@ const defaultCity = "London";
 function WeatherApp() {
   const [countryName, setCountryName] = useState("");
   const [searchByCountryName, setSearchByCountryName] = useState(defaultCity);
-  function handleSearch(e) {
-    if (countryName === null) return;
-    setSearchByCountryName(countryName);
+
+  function handleSearch() {
+    if (!countryName.trim()) return;
+
+    setSearchByCountryName(countryName.trim());
   }
-  let { data, err } = useFetch(searchByCountryName);
-  if (!data) return <p>Loading...</p>;
-  const date = new Date(data.current.time);
-  const formattedDate = date.toLocaleDateString("en-US", {
-    weekday: "long",
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
+  let { data, err, isLoading } = useFetch(searchByCountryName);
+
+  const formattedDate = data
+    ? new Date(data.current.time).toLocaleDateString("en-US", {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      })
+    : "";
   console.log(data);
   function getWeatherDescription(code) {
     const weatherDescriptions = {
@@ -58,6 +61,7 @@ function WeatherApp() {
         name={searchByCountryName}
         date={formattedDate}
         getWeatherDescription={getWeatherDescription}
+        isLoading={isLoading}
       />
     </div>
   );
@@ -80,10 +84,19 @@ function SearchButton({ countryName, handleSearch }) {
     </button>
   );
 }
-function Contents({ data, error, name, date, getWeatherDescription }) {
+function Contents({
+  data,
+  error,
+  name,
+  date,
+  getWeatherDescription,
+  isLoading,
+}) {
   return (
-    <div>
-      {!error ? (
+    <div className="content">
+      {error && <h3>{error}</h3>}
+      {isLoading && <h3 className="loader">...Loading</h3>}
+      {data && (
         <>
           <h3 className="countryName">{name}</h3>
           <p className="date">{date}</p>
@@ -102,8 +115,6 @@ function Contents({ data, error, name, date, getWeatherDescription }) {
             </div>
           </div>
         </>
-      ) : (
-        <p>{error}</p>
       )}
     </div>
   );
